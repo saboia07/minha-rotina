@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Minha Rotina" />
+  <meta name="theme-color" content="#F5F2EB" id="meta-theme-color" />
+  <title>Minha Rotina</title>
+  <style>
+    :root {
+      --bg: #F5F2EB;
+      --surface: #FFFDF9;
+      --surface-soft: #EDE8DC;
+      --text: #2C2A26;
+      --text-muted: #666159;
+      --border: #DED8CA;
+      --primary: #3D6B5E;
+      --primary-text: #FFFFFF;
+      --primary-soft: #E3EDE9;
+      --accent-blue: #2F5D7C;
+      --accent-blue-soft: #E4EEF5;
+      --warn: #8C5A2B;
+      --warn-soft: #F7ECE1;
+      --danger: #8E3B3B;
+      --danger-soft: #F6E6E6;
+      --sleep-bg: #263445;
+      --sleep-text: #F2F5F8;
+      --radius: 20px;
+      --btn-height: 60px;
+    }
+
+    body.dark {
+      --bg: #1C1F22;
+      --surface: #25292E;
+      --surface-soft: #2E343B;
+      --text: #F0ECE3;
+      --text-muted: #ABA69C;
+      --border: #383E46;
+      --primary: #5A9484;
+      --primary-text: #111614;
+      --primary-soft: #253833;
+      --accent-blue: #6BA3C7;
+      --accent-blue-soft: #22323D;
+      --warn: #D99B5E;
+      --warn-soft: #382B1E;
+      --danger: #D97373;
+      --danger-soft: #3B2323;
+      --sleep-bg: #151E29;
+      --sleep-text: #EBF0F5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+      padding-top: env(safe-area-inset-top);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .date-label {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .alert-box {
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      border: 1.5px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alert-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--text);
+    }
+
+    .alert-blue {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: var(--text);
+    }
+
+    .alert-green {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .badge-green { background: var(--primary-soft); color: var(--primary); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-blue { background: var(--accent-blue-soft); color: var(--accent-blue); }
+
+    button {
+      width: 100%;
+      min-height: var(--btn-height);
+      border-radius: 16px;
+      border: none;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      transition: transform 0.08s ease, opacity 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-blue {
+      background: var(--accent-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-danger-outline {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1.5px solid var(--danger);
+      min-height: 48px;
+      font-size: 15px;
+    }
+
+    .btn-small {
+      min-height: 46px;
+      font-size: 15px;
+      padding: 8px 14px;
+    }
+
+    .pill-toggle {
+      width: auto;
+      min-height: 44px;
+      padding: 8px 14px;
+      font-size: 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .pill-toggle.active {
+      background: var(--warn-soft);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .focus-card {
+      border: 2px solid var(--primary);
+      padding: 22px 18px;
+    }
+
+    .focus-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .focus-title {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .focus-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .timeline-item.done {
+      opacity: 0.58;
+    }
+
+    .timeline-item.done .item-title {
+      text-decoration: line-through;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .item-icon {
+      font-size: 24px;
+      width: 36px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .item-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .item-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .choice-btn {
+      flex-direction: column;
+      min-height: 76px;
+      padding: 10px 6px;
+      font-size: 15px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      gap: 4px;
+    }
+
+    .choice-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sleep-card-sleeping {
+      background: var(--sleep-bg);
+      color: var(--sleep-text);
+      border-color: var(--sleep-bg);
+    }
+
+    .sleep-card-sleeping .item-meta {
+      color: #B8C7D9;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    .check-row.checked .check-box {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 52px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .switch-btn {
+      width: 84px;
+      min-height: 44px;
+      border-radius: 999px;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    .nav-btn {
+      min-height: 58px;
+      background: transparent;
+      color: var(--text-muted);
+      flex-direction: column;
+      gap: 3px;
+      padding: 4px 2px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .nav-btn span.nav-icon {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .tab-view {
+      display: none;
+    }
+
+    .tab-view.active {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast" class="toast"></div>
+
+  <div class="container">
+    <header>
+      <div>
+        <div class="date-label" id="header-date">Hoje</div>
+        <h1 id="header-title">Minha Rotina</h1>
+      </div>
+      <button id="btn-difficult-day" class="pill-toggle" onclick="toggleDifficultDay()">
+        🌿 Dia Difícil
+      </button>
+    </header>
+
+    <!-- ABA 1: HOJE -->
+    <section id="tab-hoje" class="tab-view active">
+      <div id="hoje-alerts"></div>
+      <div id="hoje-focus-area"></div>
+      <div id="hoje-timeline-area"></div>
+    </section>
+
+    <!-- ABA 2: HORÁRIOS / COMPROMISSOS -->
+    <section id="tab-horarios" class="tab-view">
+      <div class="alert-box alert-blue">
+        <div style="font-weight: 800; font-size: 16px;">📄 Documentos Digitais</div>
+        <div style="font-size: 15px;">
+          Se esquecer algum documento físico em casa, não precisa se preocupar: as versões em <strong>PDF</strong> estão salvas no aplicativo <strong>Google Drive</strong> do celular.
+        </div>
+      </div>
+      <div id="compromissos-list"></div>
+    </section>
+
+    <!-- ABA 3: HIGIENE -->
+    <section id="tab-higiene" class="tab-view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3>🪥 Escovar os Dentes</h3>
+          <span class="badge badge-green" id="brush-turno-badge">Turno Atual</span>
+        </div>
+        <p class="item-meta" style="margin-bottom: 14px;">
+          Prioridade diária. O botão abaixo já mostra o horário certo de agora.
+        </p>
+        <div id="brush-smart-action" style="margin-bottom: 14px;"></div>
+        <div id="brush-periods-list"></div>
+      </div>
+
+      <div class="card" id="shave-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3>✨ Depilar</h3>
+          <span class="badge badge-blue" id="shave-status-badge">A cada 3 dias</span>
+        </div>
+        <p id="shave-last-text" style="font-size: 17px; font-weight: 700; margin-bottom: 6px;"></p>
+        <p id="shave-next-text" class="item-meta" style="margin-bottom: 16px;"></p>
+        <button class="btn-primary" onclick="markShavedToday()">
+          ✅ Marcar como feito hoje
+        </button>
+      </div>
+    </section>
+
+    <!-- ABA 4: SAÚDE -->
+    <section id="tab-saude" class="tab-view">
+      <!-- Sono -->
+      <div id="saude-sleep-container"></div>
+
+      <!-- Água de goles -->
+      <div class="card" id="saude-water-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h3>💧 Água de Goles</h3>
+          <span class="badge badge-blue" id="water-count-badge">0 vezes hoje</span>
+        </div>
+        <p id="water-status-text" style="font-size: 16px; font-weight: 600; margin-bottom: 4px;"></p>
+        <p id="water-next-text" class="item-meta" style="margin-bottom: 14px;"></p>
+        <button class="btn-blue" onclick="registerWaterSip()">
+          💧 Tomei uns goles agora
+        </button>
+      </div>
+
+      <!-- Medicação Mensal (Golimumabe) -->
+      <div class="card" id="saude-monthly-med-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3>💉 Medicação Mensal</h3>
+          <span class="badge badge-warn" id="monthly-med-badge">Acompanhar</span>
+        </div>
+        <div class="field-group">
+          <label for="monthly-med-name">Nome da medicação (editável)</label>
+          <input type="text" id="monthly-med-name" onchange="updateMonthlyMedField('name', this.value)" />
+        </div>
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div>
+            <label for="monthly-med-last">Última vez que tomou</label>
+            <input type="date" id="monthly-med-last" onchange="updateMonthlyMedField('lastDate', this.value)" />
+          </div>
+          <div>
+            <label for="monthly-med-next">Próxima data a tomar</label>
+            <input type="date" id="monthly-med-next" onchange="updateMonthlyMedField('nextDate', this.value)" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <button class="btn-secondary btn-small" onclick="addDaysToNextMonthlyMed(28)">+28 dias</button>
+          <button class="btn-secondary btn-small" onclick="addDaysToNextMonthlyMed(30)">+30 dias</button>
+        </div>
+        <button class="btn-primary" onclick="markMonthlyMedTakenToday()">
+          ✅ Tomei hoje (atualizar data)
+        </button>
+      </div>
+
+      <!-- Remédios com Horário -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3>💊 Remédios do Dia</h3>
+          <span class="item-meta">Com hora marcada</span>
+        </div>
+        <div id="saude-meds-list"></div>
+      </div>
+
+      <!-- Como estou hoje -->
+      <div class="card">
+        <h3 style="margin-bottom: 10px;">🤍 Como estou me sentindo?</h3>
+        <div class="grid-3">
+          <button class="choice-btn" id="mood-bem" onclick="setMood('Bem')">
+            <span style="font-size:24px;">😊</span>
+            <span>Bem</span>
+          </button>
+          <button class="choice-btn" id="mood-cansada" onclick="setMood('Cansada')">
+            <span style="font-size:24px;">😮‍💨</span>
+            <span>Cansada</span>
+          </button>
+          <button class="choice-btn" id="mood-dor" onclick="setMood('Com dor')">
+            <span style="font-size:24px;">🩹</span>
+            <span>Com dor</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: AJUSTES -->
+    <section id="tab-ajustes" class="tab-view">
+      <!-- Aparência e Recursos -->
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">🎨 Visual e Recursos</h3>
+        <div class="switch-row">
+          <div>
+            <div style="font-weight:700;">Tema Escuro Suave</div>
+            <div class="item-meta">Confortável para sensibilidade à luz</div>
+          </div>
+          <button class="switch-btn btn-secondary" id="toggle-dark-btn" onclick="toggleDarkTheme()">Off</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;">
+        <div class="switch-row">
+          <div>
+            <div style="font-weight:700;">Indicador de Sono</div>
+            <div class="item-meta">Botão de dormir e acordar</div>
+          </div>
+          <button class="switch-btn btn-primary" id="toggle-sleep-btn" onclick="toggleFeature('sleepEnabled')">Ativo</button>
+        </div>
+        <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;">
+        <div class="switch-row">
+          <div>
+            <div style="font-weight:700;">Lembrete de Água (Goles)</div>
+            <div class="item-meta">Aviso silencioso na tela</div>
+          </div>
+          <button class="switch-btn btn-primary" id="toggle-water-btn" onclick="toggleFeature('waterEnabled')">Ativo</button>
+        </div>
+        <div class="field-group" style="margin-top:10px;">
+          <label for="water-interval-select">Intervalo dos goles de água</label>
+          <select id="water-interval-select" onchange="changeWaterInterval(this.value)">
+            <option value="30">A cada 30 minutos</option>
+            <option value="45">A cada 45 minutos</option>
+            <option value="60">A cada 1 hora</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cadastro de Remédios com Horário -->
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">💊 Cadastrar Remédio com Horário</h3>
+        <div class="field-group">
+          <label for="new-med-name">Nome do remédio</label>
+          <input type="text" id="new-med-name" placeholder="Ex: Mesalazina ou Vitamina D" />
+        </div>
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="new-med-time">Horário exato</label>
+            <input type="time" id="new-med-time" value="08:00" />
+          </div>
+          <div class="field-group">
+            <label for="new-med-note">Observação (opcional)</label>
+            <input type="text" id="new-med-note" placeholder="Ex: Após café" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addTimedMed()">+ Adicionar Remédio</button>
+
+        <div style="margin-top: 18px;">
+          <label>Remédios cadastrados (Área de Exclusão)</label>
+          <div id="ajustes-meds-list"></div>
+        </div>
+      </div>
+
+      <!-- Cadastro de Compromissos -->
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">📅 Novo Compromisso</h3>
+        <div class="field-group">
+          <label for="new-app-type">Tipo</label>
+          <select id="new-app-type">
+            <option value="🏥 Consulta Médica">🏥 Consulta Médica</option>
+            <option value="🏦 Ir ao Banco / Receber">🏦 Ir ao Banco / Receber</option>
+            <option value="🧠 Terapia / Fono / Fisio">🧠 Terapia / Fono / Fisio</option>
+            <option value="🛒 Mercado / Compras">🛒 Mercado / Compras</option>
+            <option value="📅 Outro Compromisso">📅 Outro Compromisso</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="new-app-title">Descrição curta</label>
+          <input type="text" id="new-app-title" placeholder="Ex: Reumatologista ou Banco" />
+        </div>
+        <div class="field-group">
+          <label for="new-app-date">Data</label>
+          <input type="date" id="new-app-date" />
+        </div>
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="new-app-time">Hora marcada</label>
+            <input type="time" id="new-app-time" value="09:00" />
+          </div>
+          <div class="field-group">
+            <label for="new-app-leave">Hora de sair de casa</label>
+            <input type="time" id="new-app-leave" value="08:15" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="new-app-note">O que esperar (ajuda na ansiedade)</label>
+          <input type="text" id="new-app-note" placeholder="Ex: Levar fone de ouvido para espera" />
+        </div>
+        <button class="btn-primary" onclick="addAppointment()">+ Salvar Compromisso</button>
+
+        <div style="margin-top: 18px;">
+          <label>Compromissos salvos</label>
+          <div id="ajustes-apps-list"></div>
+        </div>
+      </div>
+
+      <!-- Rotina Fixa -->
+      <div class="card">
+        <h3 style="margin-bottom: 12px;">📋 Tarefas Fixas da Rotina</h3>
+        <div class="field-group">
+          <label for="new-task-title">Nova tarefa diária</label>
+          <input type="text" id="new-task-title" placeholder="Ex: Alongar as costas 5 min" />
+        </div>
+        <div class="grid-2">
+          <div class="field-group">
+            <label for="new-task-period">Período</label>
+            <select id="new-task-period">
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+              <option value="Noite">Noite</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="new-task-essential">No Dia Difícil?</label>
+            <select id="new-task-essential">
+              <option value="true">Sim (Manter)</option>
+              <option value="false">Não (Pausar)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addRoutineTask()">+ Adicionar na Rotina</button>
+        <div id="ajustes-tasks-list" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="hoje" onclick="switchTab('hoje')">
+      <span class="nav-icon">☀️</span>
+      <span>Hoje</span>
+    </button>
+    <button class="nav-btn" data-tab="horarios" onclick="switchTab('horarios')">
+      <span class="nav-icon">📅</span>
+      <span>Horários</span>
+    </button>
+    <button class="nav-btn" data-tab="higiene" onclick="switchTab('higiene')">
+      <span class="nav-icon">🪥</span>
+      <span>Higiene</span>
+    </button>
+    <button class="nav-btn" data-tab="saude" onclick="switchTab('saude')">
+      <span class="nav-icon">💚</span>
+      <span>Saúde</span>
+    </button>
+    <button class="nav-btn" data-tab="ajustes" onclick="switchTab('ajustes')">
+      <span class="nav-icon">⚙️</span>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'minha_rotina_geovanna_v1';
+
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTomorrowStr() {
+      const t = new Date();
+      t.setDate(t.getDate() + 1);
+      const y = t.getFullYear();
+      const m = String(t.getMonth() + 1).padStart(2, '0');
+      const d = String(t.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTimeStr(dateObj = new Date()) {
+      return `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function formatDateBR(isoStr) {
+      if (!isoStr) return 'Não definida';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function diffDays(dateStrA, dateStrB) {
+      const a = new Date(dateStrA + 'T00:00:00');
+      const b = new Date(dateStrB + 'T00:00:00');
+      return Math.round((b - a) / (1000 * 60 * 60 * 24));
+    }
+
+    const defaultState = {
+      darkTheme: false,
+      difficultDay: false,
+      sleepEnabled: true,
+      waterEnabled: true,
+      waterIntervalMin: 45,
+      lastDateReset: getTodayStr(),
+      mood: '',
+      routineTasks: [
+        { id: 't1', title: 'Tomar café da manhã com calma', period: 'Manhã', icon: '🥣', essential: true, done: false },
+        { id: 't2', title: 'Arrumar a cama', period: 'Manhã', icon: '🛏️', essential: false, done: false },
+        { id: 't3', title: 'Almoçar', period: 'Tarde', icon: '🍽️', essential: true, done: false },
+        { id: 't4', title: 'Descansar em local silencioso', period: 'Tarde', icon: '🎧', essential: true, done: false },
+        { id: 't5', title: 'Jantar leve', period: 'Noite', icon: '🍲', essential: true, done: false },
+        { id: 't6', title: 'Preparar roupa para amanhã', period: 'Noite', icon: '👕', essential: false, done: false }
+      ],
+      brushing: {
+        manha: null,
+        almoco: null,
+        noite: null,
+        lastClickTs: 0
+      },
+      shaving: {
+        lastDate: getTodayStr(),
+        intervalDays: 3
+      },
+      sleep: {
+        isSleeping: false,
+        sleepStartTs: null,
+        sleepStartStr: '',
+        lastClickTs: 0,
+        lastDurationText: '',
+        lastQuality: '',
+        history: []
+      },
+      water: {
+        countToday: 0,
+        lastSipTs: Date.now(),
+        lastSipStr: getTimeStr(),
+        lastClickTs: 0
+      },
+      monthlyMed: {
+        name: 'Golimumabe',
+        lastDate: '2026-12-24',
+        nextDate: '2027-01-21'
+      },
+      timedMeds: [
+        { id: 'm1', name: 'Medicação da Manhã', time: '08:30', note: 'Com água', takenAt: null, lastClickTs: 0 }
+      ],
+      appointments: [
+        {
+          id: 'a1',
+          type: '🏥 Consulta Médica',
+          title: 'Acompanhamento de Rotina',
+          date: getTomorrowStr(),
+          time: '10:00',
+          leaveTime: '09:15',
+          note: 'Levar fone de ouvido para a sala de espera.',
+          checklist: [
+            { label: 'RG ou Documento com foto', checked: false },
+            { label: 'Cartão do convênio / SUS', checked: false },
+            { label: 'Chaves e Celular carregado', checked: false },
+            { label: 'Garrafa de água', checked: false }
+          ]
+        }
+      ],
+      confirmDeleteId: null
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function checkDailyReset() {
+      const today = getTodayStr();
+      if (state.lastDateReset !== today) {
+        state.lastDateReset = today;
+        state.mood = '';
+        state.difficultDay = false;
+        state.routineTasks.forEach(t => t.done = false);
+        state.brushing = { manha: null, almoco: null, noite: null, lastClickTs: 0 };
+        state.water.countToday = 0;
+        state.water.lastSipTs = Date.now();
+        state.water.lastSipStr = '';
+        state.timedMeds.forEach(m => m.takenAt = null);
+        saveState();
+      }
+    }
+
+    function getCurrentBrushPeriod() {
+      const h = new Date().getHours();
+      if (h >= 5 && h < 12) return { key: 'manha', label: 'Manhã' };
+      if (h >= 12 && h < 18) return { key: 'almoco', label: 'Depois do Almoço' };
+      return { key: 'noite', label: 'Antes de Dormir' };
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add('active');
+      state.confirmDeleteId = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkTheme() {
+      state.darkTheme = !state.darkTheme;
+      saveState();
+      renderAll();
+    }
+
+    function toggleDifficultDay() {
+      state.difficultDay = !state.difficultDay;
+      saveState();
+      showToast(state.difficultDay ? 'Modo Dia Difícil ativado: apenas o essencial.' : 'Rotina completa ativada.');
+      renderAll();
+    }
+
+    function toggleFeature(key) {
+      state[key] = !state[key];
+      saveState();
+      renderAll();
+    }
+
+    function changeWaterInterval(val) {
+      state.waterIntervalMin = parseInt(val, 10) || 45;
+      saveState();
+      renderAll();
+    }
+
+    // Ações de Rotina
+    function toggleTaskDone(id) {
+      const task = state.routineTasks.find(t => t.id === id);
+      if (!task) return;
+      task.done = !task.done;
+      saveState();
+      if (task.done) showToast('Muito bem! Próximo passo.');
+      renderAll();
+    }
+
+    // Escovação Inteligente
+    function registerBrushing(periodKey) {
+      const now = Date.now();
+      if (now - state.brushing.lastClickTs < 120000) {
+        showToast('Já registrado agora há pouco.');
+        return;
+      }
+      state.brushing[periodKey] = getTimeStr();
+      state.brushing.lastClickTs = now;
+      saveState();
+      showToast(`Dentes escovados às ${state.brushing[periodKey]} ✅`);
+      renderAll();
+    }
+
+    // Depilar
+    function markShavedToday() {
+      state.shaving.lastDate = getTodayStr();
+      saveState();
+      showToast('Depilação marcada para hoje ✅');
+      renderAll();
+    }
+
+    // Sono Inteligente
+    function toggleSleep() {
+      const now = Date.now();
+      if (now - state.sleep.lastClickTs < 120000) {
+        showToast('Aguarde um instante antes de tocar novamente.');
+        return;
+      }
+      state.sleep.lastClickTs = now;
+
+      if (!state.sleep.isSleeping) {
+        state.sleep.isSleeping = true;
+        state.sleep.sleepStartTs = now;
+        state.sleep.sleepStartStr = getTimeStr();
+        saveState();
+        showToast('Boa noite! Descanse bem 🌙');
+      } else {
+        const diffMs = Math.max(60000, now - (state.sleep.sleepStartTs || now));
+        const totalMin = Math.round(diffMs / 60000);
+        const hrs = Math.floor(totalMin / 60);
+        const mins = totalMin % 60;
+        const durationText = `${hrs}h ${String(mins).padStart(2, '0')}min`;
+        const quality = hrs >= 7 ? 'Sono Bom ✅' : (hrs >= 5 ? 'Sono Curto ⚠️' : 'Pouco Sono ⚠️');
+
+        state.sleep.isSleeping = false;
+        state.sleep.lastDurationText = durationText;
+        state.sleep.lastQuality = quality;
+        state.sleep.history.unshift({
+          date: formatDateBR(getTodayStr()),
+          duration: durationText,
+          quality
+        });
+        state.sleep.history = state.sleep.history.slice(0, 7);
+        saveState();
+        showToast(`Bom dia! Você dormiu ${durationText}`);
+      }
+      renderAll();
+    }
+
+    function undoSleepStart() {
+      state.sleep.isSleeping = false;
+      state.sleep.sleepStartTs = null;
+      state.sleep.lastClickTs = 0;
+      saveState();
+      showToast('Registro de dormir desfeito.');
+      renderAll();
+    }
+
+    // Água de goles
+    function registerWaterSip() {
+      const now = Date.now();
+      if (now - state.water.lastClickTs < 60000) {
+        showToast('Gole já registrado agora há pouco 💧');
+        return;
+      }
+      state.water.countToday += 1;
+      state.water.lastSipTs = now;
+      state.water.lastSipStr = getTimeStr();
+      state.water.lastClickTs = now;
+      saveState();
+      showToast(`Goles registrados às ${state.water.lastSipStr} 💧`);
+      renderAll();
+    }
+
+    function isWaterDue() {
+      if (!state.waterEnabled || state.sleep.isSleeping) return false;
+      const elapsedMin = (Date.now() - state.water.lastSipTs) / 60000;
+      return elapsedMin >= state.waterIntervalMin;
+    }
+
+    // Medicação Mensal (Golimumabe)
+    function updateMonthlyMedField(field, value) {
+      state.monthlyMed[field] = value;
+      saveState();
+      renderAll();
+    }
+
+    function addDaysToNextMonthlyMed(days) {
+      const base = state.monthlyMed.lastDate || getTodayStr();
+      const d = new Date(base + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      state.monthlyMed.nextDate = `${y}-${m}-${day}`;
+      saveState();
+      showToast(`Próxima data ajustada para ${formatDateBR(state.monthlyMed.nextDate)}`);
+      renderAll();
+    }
+
+    function markMonthlyMedTakenToday() {
+      const today = getTodayStr();
+      state.monthlyMed.lastDate = today;
+      const d = new Date(today + 'T00:00:00');
+      d.setDate(d.getDate() + 28);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      state.monthlyMed.nextDate = `${y}-${m}-${day}`;
+      saveState();
+      showToast(`${state.monthlyMed.name} registrado hoje ✅`);
+      renderAll();
+    }
+
+    // Remédios com horário
+    function takeTimedMed(id) {
+      const med = state.timedMeds.find(m => m.id === id);
+      if (!med) return;
+      const now = Date.now();
+      if (now - (med.lastClickTs || 0) < 120000) {
+        showToast('Este remédio já foi marcado agora há pouco.');
+        return;
+      }
+      med.takenAt = getTimeStr();
+      med.lastClickTs = now;
+      saveState();
+      showToast(`${med.name} tomado às ${med.takenAt} ✅`);
+      renderAll();
+    }
+
+    function addTimedMed() {
+      const name = document.getElementById('new-med-name').value.trim();
+      const time = document.getElementById('new-med-time').value;
+      const note = document.getElementById('new-med-note').value.trim();
+      if (!name || !time) {
+        showToast('Preencha o nome e o horário do remédio.');
+        return;
+      }
+      state.timedMeds.push({
+        id: 'm_' + Date.now(),
+        name,
+        time,
+        note,
+        takenAt: null,
+        lastClickTs: 0
+      });
+      state.timedMeds.sort((a, b) => a.time.localeCompare(b.time));
+      document.getElementById('new-med-name').value = '';
+      document.getElementById('new-med-note').value = '';
+      saveState();
+      showToast('Remédio adicionado ✅');
+      renderAll();
+    }
+
+    function requestDelete(id) {
+      state.confirmDeleteId = id;
+      renderAll();
+    }
+
+    function confirmDeleteMed(id) {
+      state.timedMeds = state.timedMeds.filter(m => m.id !== id);
+      state.confirmDeleteId = null;
+      saveState();
+      showToast('Remédio excluído.');
+      renderAll();
+    }
+
+    // Compromissos
+    function toggleAppCheck(appId, idx) {
+      const app = state.appointments.find(a => a.id === appId);
+      if (!app) return;
+      app.checklist[idx].checked = !app.checklist[idx].checked;
+      saveState();
+      renderAll();
+    }
+
+    function addAppointment() {
+      const type = document.getElementById('new-app-type').value;
+      const title = document.getElementById('new-app-title').value.trim();
+      const date = document.getElementById('new-app-date').value;
+      const time = document.getElementById('new-app-time').value;
+      const leaveTime = document.getElementById('new-app-leave').value;
+      const note = document.getElementById('new-app-note').value.trim();
+
+      if (!title || !date || !time) {
+        showToast('Preencha descrição, data e horário.');
+        return;
+      }
+
+      state.appointments.push({
+        id: 'a_' + Date.now(),
+        type,
+        title,
+        date,
+        time,
+        leaveTime: leaveTime || time,
+        note,
+        checklist: [
+          { label: 'RG ou Documento com foto', checked: false },
+          { label: 'Cartão / Dinheiro', checked: false },
+          { label: 'Chaves e Celular', checked: false },
+          { label: 'Garrafa de água', checked: false }
+        ]
+      });
+      state.appointments.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      document.getElementById('new-app-title').value = '';
+      document.getElementById('new-app-note').value = '';
+      saveState();
+      showToast('Compromisso salvo ✅');
+      renderAll();
+    }
+
+    function confirmDeleteApp(id) {
+      state.appointments = state.appointments.filter(a => a.id !== id);
+      state.confirmDeleteId = null;
+      saveState();
+      showToast('Compromisso removido.');
+      renderAll();
+    }
+
+    // Tarefas Fixas
+    function addRoutineTask() {
+      const title = document.getElementById('new-task-title').value.trim();
+      const period = document.getElementById('new-task-period').value;
+      const essential = document.getElementById('new-task-essential').value === 'true';
+      if (!title) {
+        showToast('Escreva o nome da tarefa.');
+        return;
+      }
+      const icons = { 'Manhã': '🌅', 'Tarde': '☀️', 'Noite': '🌙' };
+      state.routineTasks.push({
+        id: 't_' + Date.now(),
+        title,
+        period,
+        icon: icons[period] || '✅',
+        essential,
+        done: false
+      });
+      document.getElementById('new-task-title').value = '';
+      saveState();
+      showToast('Tarefa adicionada ✅');
+      renderAll();
+    }
+
+    function confirmDeleteTask(id) {
+      state.routineTasks = state.routineTasks.filter(t => t.id !== id);
+      state.confirmDeleteId = null;
+      saveState();
+      showToast('Tarefa removida.');
+      renderAll();
+    }
+
+    function setMood(mood) {
+      state.mood = mood;
+      if (mood === 'Com dor' && !state.difficultDay) {
+        state.difficultDay = true;
+        showToast('Modo Dia Difícil ativado para você descansar.');
+      } else {
+        showToast(`Registrado: ${mood}`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function isTimedMedDue(med) {
+      if (med.takenAt) return false;
+      const [h, m] = med.time.split(':').map(Number);
+      const now = new Date();
+      const target = new Date();
+      target.setHours(h, m, 0, 0);
+      return (now - target) >= -15 * 60000;
+    }
+
+    // RENDERIZAÇÃO
+    function renderAll() {
+      checkDailyReset();
+
+      // Tema
+      document.body.classList.toggle('dark', state.darkTheme);
+      document.getElementById('meta-theme-color').setAttribute('content', state.darkTheme ? '#1C1F22' : '#F5F2EB');
+
+      // Cabeçalho
+      const now = new Date();
+      const dateFormatted = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('header-date').textContent = dateFormatted;
+
+      const diffBtn = document.getElementById('btn-difficult-day');
+      diffBtn.classList.toggle('active', state.difficultDay);
+      diffBtn.textContent = state.difficultDay ? '🌿 Dia Difícil: ON' : '🌿 Dia Difícil';
+
+      renderHoje();
+      renderHorarios();
+      renderHigiene();
+      renderSaude();
+      renderAjustes();
+    }
+
+    function renderHoje() {
+      const alertsEl = document.getElementById('hoje-alerts');
+      const focusEl = document.getElementById('hoje-focus-area');
+      const timelineEl = document.getElementById('hoje-timeline-area');
+
+      let alertsHtml = '';
+      const today = getTodayStr();
+      const tomorrow = getTomorrowStr();
+
+      // 1. Aviso de Compromisso Hoje ou Amanhã
+      const upcoming = state.appointments.filter(a => a.date === today || a.date === tomorrow);
+      upcoming.forEach(app => {
+        const when = app.date === today ? 'HOJE' : 'AMANHÃ';
+        alertsHtml += `
+          <div class="alert-box alert-blue" onclick="switchTab('horarios')" style="cursor:pointer;">
+            <div style="font-weight:800; font-size:16px;">📅 ${when}: ${app.title}</div>
+            <div style="font-size:15px;">Horário: <strong>${app.time}</strong> • Sair de casa às <strong>${app.leaveTime}</strong></div>
+          </div>
+        `;
+      });
+
+      // 2. Aviso de Medicação Mensal (Golimumabe)
+      if (state.monthlyMed.nextDate) {
+        const daysToMed = diffDays(today, state.monthlyMed.nextDate);
+        if (daysToMed <= 3) {
+          const msg = daysToMed < 0
+            ? `Atenção: ${state.monthlyMed.name} estava previsto para ${formatDateBR(state.monthlyMed.nextDate)}.`
+            : daysToMed === 0
+              ? `Hoje é dia de tomar: ${state.monthlyMed.name}.`
+              : `Faltam ${daysToMed} dia(s) para tomar ${state.monthlyMed.name} (${formatDateBR(state.monthlyMed.nextDate)}).`;
+          alertsHtml += `
+            <div class="alert-box alert-warn" onclick="switchTab('saude')" style="cursor:pointer;">
+              <div style="font-weight:800; font-size:16px;">💉 Medicação Mensal</div>
+              <div style="font-size:15px;">${msg}</div>
+            </div>
+          `;
+        }
+      }
+
+      // 3. Aviso de Remédio com Horário
+      const dueMeds = state.timedMeds.filter(isTimedMedDue);
+      dueMeds.forEach(med => {
+        alertsHtml += `
+          <div class="alert-box alert-warn">
+            <div style="font-weight:800; font-size:16px;">💊 Hora do remédio: ${med.name} (${med.time})</div>
+            ${med.note ? `<div style="font-size:14px;">${med.note}</div>` : ''}
+            <button class="btn-primary btn-small" onclick="takeTimedMed('${med.id}')">✅ Tomei agora</button>
+          </div>
+        `;
+      });
+
+      // 4. Aviso de Água de Goles
+      if (isWaterDue()) {
+        alertsHtml += `
+          <div class="alert-box alert-blue">
+            <div style="font-weight:800; font-size:16px;">💧 Hora de dar uns goles de água</div>
+            <div style="font-size:14px;">Beba devagar, sem pressa.</div>
+            <button class="btn-blue btn-small" onclick="registerWaterSip()">💧 Tomei uns goles</button>
+          </div>
+        `;
+      }
+
+      // 5. Aviso de Depilar (se venceu 3 dias)
+      const daysSinceShave = diffDays(state.shaving.lastDate, today);
+      if (daysSinceShave >= state.shaving.intervalDays && !state.difficultDay) {
+        alertsHtml += `
+          <div class="alert-box alert-green" onclick="switchTab('higiene')" style="cursor:pointer;">
+            <div style="font-weight:800; font-size:16px;">✨ Cuidado Pessoal: Dia de depilar</div>
+            <div style="font-size:14px;">Última vez foi há ${daysSinceShave} dias. Toque para abrir Higiene.</div>
+          </div>
+        `;
+      }
+
+      alertsEl.innerHTML = alertsHtml;
+
+      // Modo Sono Ativo na tela Hoje
+      if (state.sleepEnabled && state.sleep.isSleeping) {
+        focusEl.innerHTML = `
+          <div class="card sleep-card-sleeping">
+            <div style="font-size:14px; font-weight:700; opacity:0.85; margin-bottom:6px;">MODO DESCANSO</div>
+            <div style="font-size:24px; font-weight:800; margin-bottom:8px;">🌙 Você foi dormir às ${state.sleep.sleepStartStr}</div>
+            <p style="font-size:16px; opacity:0.9; margin-bottom:18px;">Tudo está pausado para você descansar tranquila.</p>
+            <button class="btn-primary" onclick="toggleSleep()">☀️ Acordei agora</button>
+          </div>
+        `;
+        timelineEl.innerHTML = '';
+        return;
+      }
+
+      // Tarefa Atual (Foco em 1 coisa de cada vez)
+      const activeTasks = state.routineTasks.filter(t => !state.difficultDay || t.essential);
+      const nextTask = activeTasks.find(t => !t.done);
+      const currentBrush = getCurrentBrushPeriod();
+      const brushPending = !state.brushing[currentBrush.key];
+
+      if (nextTask) {
+        focusEl.innerHTML = `
+          <div class="card focus-card">
+            <div class="focus-label">Fazer Agora • ${nextTask.period}</div>
+            <div class="focus-title">${nextTask.icon} ${nextTask.title}</div>
+            <div class="focus-sub">Faça no seu tempo. Quando terminar, toque abaixo:</div>
+            <button class="btn-primary" onclick="toggleTaskDone('${nextTask.id}')">
+              ✅ Concluir esta tarefa
+            </button>
+          </div>
+        `;
+      } else if (brushPending) {
+        focusEl.innerHTML = `
+          <div class="card focus-card">
+            <div class="focus-label">Prioridade de Higiene</div>
+            <div class="focus-title">🪥 Escovar os dentes (${currentBrush.label})</div>
+            <div class="focus-sub">Ainda não marcado neste período.</div>
+            <button class="btn-primary" onclick="registerBrushing('${currentBrush.key}')">
+              ✅ Escovei agora
+            </button>
+          </div>
+        `;
+      } else {
+        focusEl.innerHTML = `
+          <div class="card" style="text-align:center; padding:24px 18px;">
+            <div style="font-size:36px; margin-bottom:8px;">🌿</div>
+            <h2 style="margin-bottom:6px;">Tudo em dia por enquanto!</h2>
+            <p class="item-meta">Você concluiu as tarefas deste momento. Aproveite para descansar.</p>
+          </div>
+        `;
+      }
+
+      // Lista simples do dia
+      let listHtml = `<h2>Sequência do Dia</h2>`;
+      activeTasks.forEach(t => {
+        listHtml += `
+          <div class="timeline-item ${t.done ? 'done' : ''}" onclick="toggleTaskDone('${t.id}')" style="cursor:pointer;">
+            <div class="item-left">
+              <div class="item-icon">${t.done ? '✅' : t.icon}</div>
+              <div>
+                <div class="item-title">${t.title}</div>
+                <div class="item-meta">${t.period}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      if (state.sleepEnabled) {
+        listHtml += `
+          <div style="margin-top:16px;">
+            <button class="btn-secondary" onclick="toggleSleep()">🌙 Vou dormir agora</button>
+          </div>
+        `;
+      }
+
+      timelineEl.innerHTML = listHtml;
+    }
+
+    function renderHorarios() {
+      const container = document.getElementById('compromissos-list');
+      if (state.appointments.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <p class="item-meta">Nenhum compromisso marcado. Você pode cadastrar na aba <strong>Ajustes</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const today = getTodayStr();
+      let html = '';
+      state.appointments.forEach(app => {
+        const isToday = app.date === today;
+        html += `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="badge ${isToday ? 'badge-warn' : 'badge-blue'}">
+                ${isToday ? 'HOJE' : formatDateBR(app.date)}
+              </span>
+              <span class="item-meta">${app.type}</span>
+            </div>
+            <h3 style="font-size:21px; margin-bottom:10px;">${app.title}</h3>
+            <div class="card-soft" style="margin-bottom:12px;">
+              <div style="font-size:16px; margin-bottom:4px;">🕒 <strong>Hora marcada:</strong> ${app.time}</div>
+              <div style="font-size:17px; color:var(--primary);">🚪 <strong>Sair de casa às:</strong> ${app.leaveTime}</div>
+              ${app.note ? `<div style="font-size:14px; color:var(--text-muted); margin-top:8px;">💡 ${app.note}</div>` : ''}
+            </div>
+            <div style="font-weight:700; font-size:15px; margin-bottom:8px;">Antes de sair de casa:</div>
+            ${app.checklist.map((item, idx) => `
+              <div class="check-row ${item.checked ? 'checked' : ''}" onclick="toggleAppCheck('${app.id}', ${idx})">
+                <div class="check-box">${item.checked ? '✓' : ''}</div>
+                <span>${item.label}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderHigiene() {
+      const current = getCurrentBrushPeriod();
+      document.getElementById('brush-turno-badge').textContent = `Agora: ${current.label}`;
+
+      const currentDoneTime = state.brushing[current.key];
+      const smartArea = document.getElementById('brush-smart-action');
+      if (!currentDoneTime) {
+        smartArea.innerHTML = `
+          <button class="btn-primary" onclick="registerBrushing('${current.key}')">
+            🪥 Escovei agora (${current.label})
+          </button>
+        `;
+      } else {
+        smartArea.innerHTML = `
+          <div class="alert-box alert-green" style="margin-bottom:0;">
+            <div style="font-weight:800;">✅ ${current.label}: Feito às ${currentDoneTime}</div>
+            <div style="font-size:14px;">Você já escovou os dentes neste período.</div>
+          </div>
+        `;
+      }
+
+      const periods = [
+        { key: 'manha', label: 'Manhã' },
+        { key: 'almoco', label: 'Depois do Almoço' },
+        { key: 'noite', label: 'Antes de Dormir' }
+      ];
+
+      document.getElementById('brush-periods-list').innerHTML = periods.map(p => {
+        const t = state.brushing[p.key];
+        return `
+          <div class="timeline-item ${t ? 'done' : ''}" style="margin-bottom:8px;">
+            <div class="item-left">
+              <div class="item-icon">${t ? '✅' : '🪥'}</div>
+              <div>
+                <div class="item-title">${p.label}</div>
+                <div class="item-meta">${t ? `Feito às ${t}` : 'Pendente'}</div>
+              </div>
+            </div>
+            ${!t ? `<button class="btn-secondary btn-small" style="width:auto;" onclick="registerBrushing('${p.key}')">Marcar</button>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      // Depilar (a cada 3 dias)
+      const today = getTodayStr();
+      const daysAgo = diffDays(state.shaving.lastDate, today);
+      const due = daysAgo >= state.shaving.intervalDays;
+      const badge = document.getElementById('shave-status-badge');
+      badge.className = `badge ${due ? 'badge-warn' : 'badge-green'}`;
+      badge.textContent = due ? 'Dia de fazer hoje' : 'Em dia';
+
+      document.getElementById('shave-last-text').textContent =
+        daysAgo === 0 ? 'Última vez: Hoje ✅' :
+        daysAgo === 1 ? 'Última vez: Ontem' :
+        `Última vez: há ${daysAgo} dias (${formatDateBR(state.shaving.lastDate)})`;
+
+      document.getElementById('shave-next-text').textContent =
+        due ? 'Já completou 3 dias desde a última vez.' : `Falta(m) ${state.shaving.intervalDays - daysAgo} dia(s) para o próximo aviso.`;
+    }
+
+    function renderSaude() {
+      // Sono
+      const sleepContainer = document.getElementById('saude-sleep-container');
+      if (!state.sleepEnabled) {
+        sleepContainer.innerHTML = '';
+      } else if (state.sleep.isSleeping) {
+        sleepContainer.innerHTML = `
+          <div class="card sleep-card-sleeping">
+            <h3 style="margin-bottom:6px;">🌙 Dormindo agora</h3>
+            <p class="item-meta" style="margin-bottom:14px;">Você marcou que foi dormir às <strong>${state.sleep.sleepStartStr}</strong>.</p>
+            <button class="btn-primary" style="margin-bottom:10px;" onclick="toggleSleep()">☀️ Acordei agora</button>
+            <button class="btn-secondary btn-small" onclick="undoSleepStart()">Toquei sem querer (Desfazer)</button>
+          </div>
+        `;
+      } else {
+        const lastInfo = state.sleep.lastDurationText
+          ? `Última noite: <strong>${state.sleep.lastDurationText}</strong> (${state.sleep.lastQuality})`
+          : 'Toque abaixo quando for deitar para dormir.';
+        sleepContainer.innerHTML = `
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3>🌙 Meu Sono</h3>
+              ${state.sleep.lastQuality ? `<span class="badge badge-blue">${state.sleep.lastQuality}</span>` : ''}
+            </div>
+            <p style="font-size:16px; margin-bottom:14px;">${lastInfo}</p>
+            <button class="btn-primary" onclick="toggleSleep()">🌙 Vou dormir agora</button>
+          </div>
+        `;
+      }
+
+      // Água de goles
+      const waterCard = document.getElementById('saude-water-card');
+      waterCard.style.display = state.waterEnabled ? 'block' : 'none';
+      if (state.waterEnabled) {
+        document.getElementById('water-count-badge').textContent = `${state.water.countToday}x hoje`;
+        document.getElementById('water-status-text').textContent = state.water.lastSipStr
+          ? `Últimos goles: às ${state.water.lastSipStr}`
+          : 'Ainda não registrado hoje.';
+        const elapsed = Math.floor((Date.now() - state.water.lastSipTs) / 60000);
+        const rem = Math.max(0, state.waterIntervalMin - elapsed);
+        document.getElementById('water-next-text').textContent =
+          rem === 0 ? 'Já está na hora de dar uns goles devagar.' : `Próximo lembrete calmo em ${rem} min.`;
+      }
+
+      // Medicação Mensal (Golimumabe)
+      document.getElementById('monthly-med-name').value = state.monthlyMed.name;
+      document.getElementById('monthly-med-last').value = state.monthlyMed.lastDate;
+      document.getElementById('monthly-med-next').value = state.monthlyMed.nextDate;
+
+      const today = getTodayStr();
+      const daysLeft = state.monthlyMed.nextDate ? diffDays(today, state.monthlyMed.nextDate) : null;
+      const mBadge = document.getElementById('monthly-med-badge');
+      if (daysLeft === null) {
+        mBadge.textContent = 'Definir data';
+        mBadge.className = 'badge badge-blue';
+      } else if (daysLeft < 0) {
+        mBadge.textContent = `Atrasado ${Math.abs(daysLeft)}d`;
+        mBadge.className = 'badge badge-warn';
+      } else if (daysLeft === 0) {
+        mBadge.textContent = 'Tomar HOJE';
+        mBadge.className = 'badge badge-warn';
+      } else {
+        mBadge.textContent = `Em ${daysLeft} dias`;
+        mBadge.className = 'badge badge-green';
+      }
+
+      // Remédios com horário
+      const medsList = document.getElementById('saude-meds-list');
+      if (state.timedMeds.length === 0) {
+        medsList.innerHTML = `<p class="item-meta">Nenhum remédio com horário cadastrado.</p>`;
+      } else {
+        medsList.innerHTML = state.timedMeds.map(med => `
+          <div class="timeline-item ${med.takenAt ? 'done' : ''}">
+            <div class="item-left">
+              <div class="item-icon">${med.takenAt ? '✅' : '💊'}</div>
+              <div>
+                <div class="item-title">${med.name} • ${med.time}</div>
+                <div class="item-meta">${med.takenAt ? `Tomado às ${med.takenAt}` : (med.note || 'Pendente')}</div>
+              </div>
+            </div>
+            ${!med.takenAt ? `<button class="btn-primary btn-small" style="width:auto;" onclick="takeTimedMed('${med.id}')">Tomei</button>` : ''}
+          </div>
+        `).join('');
+      }
+
+      // Humor
+      ['Bem', 'Cansada', 'Com dor'].forEach(m => {
+        const key = m === 'Com dor' ? 'dor' : m.toLowerCase();
+        document.getElementById(`mood-${key}`).classList.toggle('selected', state.mood === m);
+      });
+    }
+
+    function renderAjustes() {
+      const darkBtn = document.getElementById('toggle-dark-btn');
+      darkBtn.textContent = state.darkTheme ? 'Ativo' : 'Off';
+      darkBtn.className = `switch-btn ${state.darkTheme ? 'btn-primary' : 'btn-secondary'}`;
+
+      const sleepBtn = document.getElementById('toggle-sleep-btn');
+      sleepBtn.textContent = state.sleepEnabled ? 'Ativo' : 'Off';
+      sleepBtn.className = `switch-btn ${state.sleepEnabled ? 'btn-primary' : 'btn-secondary'}`;
+
+      const waterBtn = document.getElementById('toggle-water-btn');
+      waterBtn.textContent = state.waterEnabled ? 'Ativo' : 'Off';
+      waterBtn.className = `switch-btn ${state.waterEnabled ? 'btn-primary' : 'btn-secondary'}`;
+
+      document.getElementById('water-interval-select').value = String(state.waterIntervalMin);
+
+      if (!document.getElementById('new-app-date').value) {
+        document.getElementById('new-app-date').value = getTomorrowStr();
+      }
+
+      // Lista de remédios com área de exclusão
+      const ajMeds = document.getElementById('ajustes-meds-list');
+      if (state.timedMeds.length === 0) {
+        ajMeds.innerHTML = `<p class="item-meta">Nenhum remédio cadastrado.</p>`;
+      } else {
+        ajMeds.innerHTML = state.timedMeds.map(m => `
+          <div class="timeline-item" style="margin-top:8px;">
+            <div>
+              <div class="item-title">${m.name} (${m.time})</div>
+              <div class="item-meta">${m.note || 'Uso diário'}</div>
+            </div>
+            ${state.confirmDeleteId === m.id
+              ? `<button class="btn-danger-outline" style="width:auto;" onclick="confirmDeleteMed('${m.id}')">Confirmar Exclusão</button>`
+              : `<button class="btn-secondary btn-small" style="width:auto;" onclick="requestDelete('${m.id}')">Excluir</button>`
+            }
+          </div>
+        `).join('');
+      }
+
+      // Lista de compromissos
+      const ajApps = document.getElementById('ajustes-apps-list');
+      ajApps.innerHTML = state.appointments.map(a => `
+        <div class="timeline-item" style="margin-top:8px;">
+          <div>
+            <div class="item-title">${a.title}</div>
+            <div class="item-meta">${formatDateBR(a.date)} às ${a.time}</div>
+          </div>
+          ${state.confirmDeleteId === a.id
+            ? `<button class="btn-danger-outline" style="width:auto;" onclick="confirmDeleteApp('${a.id}')">Confirmar</button>`
+            : `<button class="btn-secondary btn-small" style="width:auto;" onclick="requestDelete('${a.id}')">Excluir</button>`
+          }
+        </div>
+      `).join('');
+
+      // Lista de tarefas
+      const ajTasks = document.getElementById('ajustes-tasks-list');
+      ajTasks.innerHTML = state.routineTasks.map(t => `
+        <div class="timeline-item" style="margin-top:8px;">
+          <div>
+            <div class="item-title">${t.icon} ${t.title}</div>
+            <div class="item-meta">${t.period} ${t.essential ? '• Essencial' : ''}</div>
+          </div>
+          ${state.confirmDeleteId === t.id
+            ? `<button class="btn-danger-outline" style="width:auto;" onclick="confirmDeleteTask('${t.id}')">Confirmar</button>`
+            : `<button class="btn-secondary btn-small" style="width:auto;" onclick="requestDelete('${t.id}')">Excluir</button>`
+          }
+        </div>
+      `).join('');
+    }
+
+    // Atualiza timers silenciosamente a cada 60 segundos
+    setInterval(renderAll, 60000);
+    renderAll();
+  </script>
+</body>
+</html>
