@@ -8,6 +8,26 @@
   <meta name="apple-mobile-web-app-title" content="Minha Rotina" />
   <meta name="theme-color" content="#F5F2EB" id="meta-theme-color" />
   <title>Minha Rotina</title>
+  <link id="apple-icon" rel="apple-touch-icon" href="" />
+  <script>
+    (function() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#3D6B5E';
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.beginPath();
+      ctx.arc(256, 256, 150, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#3D6B5E';
+      ctx.font = 'bold 170px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✓', 256, 270);
+      document.getElementById('apple-icon').href = c.toDataURL('image/png');
+    })();
+  </script>
   <style>
     :root {
       --bg: #F5F2EB;
